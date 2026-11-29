@@ -38,6 +38,7 @@ TAS inbox に `kind=doc_bloat` の項目がある run は、その文書整理�
 
 - **対象**: md 文書の統治ゾーン（root・docs/）における語彙外の文書。当該リポの `spec.docTaxonomy` 登録（contracts registry・exemptGlobs / confirmedKeeps）と凍結参照の非保護規則に従い、**現在形へ整理**する。
 - **統合**: 逐語正本は git 履歴。廃棄する文書は llm-wiki（`docs/llm-wiki/log.md`）へ日付・検証つきエントリで統合し、復元コマンド（`git show <commit>:<path>`）を残す。
+- **保持**: 最新の正本へ必要な事実だけを反映し、旧内容は削除する。履歴、要約、archive、backup、pointerを別の場所へ複製しない。法令・契約・規制・監査で必須の署名済み証跡だけは、Contractsの隔離保持規則に従う。
 - **境界**: プログラム（コード・テスト・ツール）が参照する md は触らない。未完了・人間判断待ちの項目は残す（fail-closed）。
 - **検証**: 整理後に違反候補の再照合を行い、残件を完了報告に記す。
 

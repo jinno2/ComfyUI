@@ -19,6 +19,12 @@ contracts の llm-wiki-discipline 原則に基づき `docs/llm-wiki/` を新設�
 - relations.md の階層関係を草案から確定版へ更新。親: business_operation_notes。
 - Verification: contracts registry `organization/repositories/comfyui.yaml` の spec.parent（ecbc226）と突合し一致を確認。
 
+## 2026-10-21 — 計画スパイン新設（dot-milestone-loop 適用、docs-only）
+
+`docs/plan/` に長期方針の見直し・約30分実行波・Dot 向けワーカー指示書を新設した。charter MS-003 の「固定 14 ファイル構成」が 820d2ae4 (#43) 後の追跡 3 ファイル構成と乖離していることを観測し、実行波 WP-C1 で charter 整合を計画。MET-001 の実測（2026-10-10）は観測時点の記録として保持し、再観測を WP-C2 で計画。スキル適用は計画整備までで、Dot の起動は含まない。
+
+- **Verification**: 観測基準 4c0788db9379bfe8013093b8339436b0175622c4。.concept/ 追跡 3 ファイル（ls 実測）、models.py 6 テーブル、alembic versions 0001..0008（本日観測）。テスト実測は未取得（docs-only のため製品 suite は再実行せず、WP-C2 として計画）。
+
 ## 2026-10-22 — fork 固有コミット数の pointer 化（Dot D1-2）
 
 docs/CODEBASE_ANALYSIS.md と本 wiki index の fork 数値（13 件 / 約 20 commits・先行 515）を観測日付きの履歴値として明記し、現行値への pointer（`git rev-list --count a402fd40^2..HEAD`）を追記した。値の唯一の所在は git 計測で、文書側は pointer に留める（charter MET-002・CFLT-FORK-001 解決方針に整合）。
@@ -30,6 +36,7 @@ docs/CODEBASE_ANALYSIS.md と本 wiki index の fork 数値（13 件 / 約 20 co
 fork 固有コミット数とローカル upstream ref との差分を最新 HEAD で再計測し、`.concept/` と wiki index の履歴値を更新した。`up/master` は 2026-06-23 の stale ref のため、この ahead 数は upstream の最新状態を表さない。
 
 - **Verification**: 2026-10-22T20:18Z、worktree c6904572 で計測: `git rev-list --count a402fd40^2..HEAD` = 48、`up/master..HEAD` = 543、`HEAD..up/master` = 0（ローカル `up/master` f6c162dd、2026-06-23）。
+
 
 
 ## 2026-10-23 — Q3 test-inventory evidence audit
@@ -61,7 +68,6 @@ Task: `tas-task-508bebb6a4041f01ead1897a53705607288280ee17b06e7176056628f0451d5e
 | ローカル生成ワークフロー利用者 | 「詳細節を直しても、冒頭と改善候補に全 GPU 一括切替・テスト不在と残っていると、まだ修正が必要なのか迷う。」 | 要約表、H5・M6、戦略的注記、検証表、末尾の未検証事項を同じ実装証拠で訂正した。 |
 | デバイス・回帰テスト保守者 | 「6件のテストだけで実機の複数 GPU も安全とは言えない。旧記述のオーバーヘッドゼロ・数値健全も測定根拠がない。」 | CPU・モックでの保証範囲と実機・性能の未検証を明記し、根拠のない性能・数値評価を削除。行番号に依存した参照をファイルリンクとシンボル名へ変更した。 |
 
-
 ## 2026-10-23 — API ログの認証・Cookie ヘッダを両方向でマスク
 
 Task: `tas-task-508bebb6a4041f01ead1897a53705607288280ee17b06e7176056628f0451d5e`（AC1–AC4）。LOOP.md の候補と既存計画・ソース・テスト・docs・CI を比較し、解析文書 H1 に残るログ漏えいを1件の改善として選択した。既定の `make test` は worktree の `.venv` 不在で起動できたテストがなく、既存環境の指定で検証を継続した。
@@ -91,6 +97,8 @@ Run: `20261023-160240-999153`。Task: `tas-task-508bebb6a4041f01ead1897a53705607
 - AC1・AC2: `/home/jinno/ComfyUI/.venv/bin/python -m pytest tests-unit/scripts_test/generate_one_test.py -q` → `10 passed in 0.04s`、exit 0。エラー時の出力有無×`completed=False/True`、正常終了の出力有無、`status=None`、履歴未登録・404 後の成功、500 の伝播、未完了時のタイムアウトを検査。エラーでは HTTP 呼び出し1回・sleep 0回を確認した。ログ: `/tmp/comfyui-20261023-160240-polling-final.log`。
 - AC3: 既定の `make test` は worktree の `.venv/bin/python` 不在で exit 2（recipe error 127）。既存環境を指定した変更前の `make test PYTHON=/home/jinno/ComfyUI/.venv/bin/python` は exit 0。最終集計行は出なかったため、ANSI 色を除去した行末マーカーを集計し、収集2007件＝`PASSED` 1933件＋`SKIPPED` 74件、`FAILED`・`ERROR`・`XPASS`・`XFAIL` 0件を確認した。ログ: `/tmp/comfyui-20261023-160240-baseline.log`。
 - AC3: `/home/jinno/.local/bin/ruff check scripts/generate_one.py tests-unit/scripts_test/generate_one_test.py` → `All checks passed!`、exit 0。
+
+
 - 証拠 SHA-256: `scripts/generate_one.py` = `da105f2677a1de3e4253a23dc9ab44a6be7659ecd8299c6e3f861080e897f0f7`、`tests-unit/scripts_test/generate_one_test.py` = `20880f202acbbc1793fd9b5375d46adc3a8d4f3d706528442fa474fef36e1584`。
 
 検証環境の試行: `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 make test PYTHON=/home/jinno/ComfyUI/.venv/bin/python` は既存の `video_types_test.py::test_save_to_transcode_keeps_audio_of_sparse_video` で数分進捗が出なかったため中断を判断し、自分が起動した pytest に SIGTERM を送った（make は exit 2）。終了ログでは当該ケースは PASSED に進み、次の `test_save_to_transcode_vfr_audio_covers_video_span` の実行中に停止していた。遅延の原因は未特定で、この試行を成功として数えない。ログ: `/tmp/comfyui-20261023-160240-final-tests.log`。コードを変更せず、変更前に成功したスレッド制限なしの条件で最終 gate を再実行した。
@@ -100,11 +108,14 @@ Run: `20261023-160240-999153`。Task: `tas-task-508bebb6a4041f01ead1897a53705607
 AC4 ペルソナレビュー: `.claude/skills/persona-review/SKILL.md` を使用し、Codex が元の終了判定、実際の履歴生成側、差分、回帰テストを照合した視点別自己レビュー。独立した人物・モデルによるレビューではない。
 
 | 視点 | 反応・粗指摘 | 適用した処置 |
+
+| 視点 | 素の反応・粗指摘 | 適用した処置 |
 | --- | --- | --- |
 | ローカル生成ワークフロー利用者 | 「画像が途中まで出ていても、最後に失敗した生成を成功として保存してほしくない。完了フラグだけでも判断できない。」 | エラーを最優先にし、途中画像の有無と `completed=False/True` の4ケースで即時失敗を確認。エラー文には prompt ID とサーバログの確認先を入れた。 |
 | デバイス・回帰テスト保守者 | 「`task_done` は status を省略でき、履歴は `None` になり得る。新しい `.get` の連鎖で既存の履歴を壊していないか。」 | `status=None` を空辞書として扱い、既存の出力による終了を維持するテストを追加。HTTP と time はスクリプトの参照先をモックし、実通信・実 sleep を行わない。 |
 
 リポ間の責務・依存関係・既存の概念は変更しておらず、relations と concept の更新は不要。実モデルによる画像生成、外部サービス、GPU・各デバイスでの推論は未検証。今回は履歴判定の改善1件であり、実生成の成功や性能改善を主張しない。
+
 
 
 ## 2026-10-23 — モデルプレビュー検索でglob特殊文字をリテラルに扱う
@@ -269,3 +280,87 @@ Run: `20261027-100223-919601`。Task: `tas-task-2ce4c9716dce3b620f73a7af2eacab93
 検証: `sed`/`grep -n` による gate 行（:534/:539/:547、:197/:205）と例外理由（:217/:232/:252、:296）の実読、`eval/20261027-090453-090835/eval.json` と `eval/20261027-092317-170191/eval.json` および error_context JSON の実読、`git branch -a --contains`、`git show a8eb8bf8 --stat`、ai-hub 側 4 ソースの `sha256sum` を本 run 内で実行。コード変更ゼロのため ComfyUI 側テストは未実行（dispatch verification は fallback 経路になる）。未検証: ai-hub 側の修復適用とその回帰、a8eb8bf8 の着地（いずれも修復/着地 lane の担当）。
 
 証拠 SHA-256: ai-hub `tools/harness/core/chain_execution.py` `0c93bcded5c2bc5ca3b69e9dc6b7d42b7f16c320f720f707155101d16956b924`; ai-hub `tools/harness/runners/chain_mission_contract.py` `63676e95bba88ff23dbce4762f58dd1485269eeba249d3a15c3995192b601359`; ai-hub `tools/eval/criterion_outcomes.py` `3900f6e0b872e96302dbe403e5cf1ef86af81bfbe26083af9b59c5dc35e99fc7`; ai-hub `data/chain_runs/bug_fix_cycle/error_context_20261027-090453-090835.json` `a41475c56e729e09c2318df7b37b396f32de756d7c570468eedcc7a94d9ba877`（いずれも 2026-10-27 観測時点）。
+
+## 2026-10-30 — charter MS-003 を現 .concept 追跡構成へ整合（WP-C1）
+
+milestones.md 実行波 WP-C1。820d2ae4 (#43) 後の実態に合わせ、charter MS-003 の deliverables を「固定 14 ファイル構成」から手管理シード 3 ファイル（charter.yml / autopilot.yml / ontology_budget.yml）+ 生成ランタイム非追跡ガード（tests-unit/concept_metadata_tracking_test.py）へ更新した。intent の不存在参照（autopilot 品質基準 Q1-Q8 — 現行 autopilot.yml には存在しない）も除去。status は継続活動のため active のまま。
+
+- **Verification**: `git ls-files .concept`（3 seeds）と deliverables 記載の一致、`.venv/bin/python -c "import yaml; yaml.safe_load(open('.concept/charter.yml'))"` 成功、`pytest tests-unit/concept_metadata_tracking_test.py` 15 passed。
+
+## 2026-10-30 — S2 実行波（LOOP 接続の評価）を milestones.md に再計画
+
+S1 波（M-A/M-C）の完了条件「完了後に S2（LOOP 接続の評価）を次の波候補として再計画する」に従い、docs/plan/milestones.md に S2 波を WP-S2-1（LOOP run の plan 由来候補接続の評価）/ WP-S2-2（評価結果に応じた維持・是正方針の確定）として定義した。long-term-direction.md の現在地・段階表を「S2 再計画待ち」から「S2 計画済み・実行待ち」へ更新。本再計画自体が、plan 完了条件由来の候補を LOOP run が拾った最初の証拠となり、WP-S2-1 の判定入力になる。
+
+- **Verification**: `.concept/charter.yml` の yaml parse 成功（docs-only 変更で charter 無影響）、milestones.md の S2 依存（WP-S2-1 → WP-S2-2）と long-term-direction.md 段階表 S2 行の突合、S1 全 WP 着地 commit の確認（d633a060 / 1d188bb9 / c102509a / 07ab2fba を git log で実在照合）。
+
+## 2026-10-30 — LOOP run の plan 由来候補接続を判定（WP-S2-1）
+
+milestones.md 実行波 WP-S2-1。TAS dispatch の LOOP run が docs/plan/ を候補源として参照し plan 由来の残課題を実際に比較・選択・実行しているかを、2026-10-23 以降の `bounded_improvement` stage 14 run の出力（`~/ai-hub/runs/<run_id>/claude_stdout.txt`・`accepted_work.json`）と着地済み commit から判定した。判定は「接続は機能している（維持で足りる）」。plan ソース参照 13/14 run、plan 由来候補の比較 12/14 run、選択・実行 10/14 run、waiting 2 run。着地 5 commit（d633a060 / 1d188bb9 / c102509a / 07ab2fba / 858c337b）はいずれも plan 由来作業の成果物で accepted_work.json の candidate_sha と一致する。接続経路は LOOP.md の候補順ではなく dispatch mission の候補源比較であり、LOOP.md への docs/plan/ 追加（管理印削除＝owner 判断）は判定上不要。判定記録・判定表・観測 gap（同一 WP への重複並列 / venv 不在による waiting / 未着地候補の残置）と解除条件は docs/plan/milestones.md に記載。charter の MS status は変更していない（判定は MS の done に読み替えない）。
+
+- **Verification**: `git log --no-walk d633a060 1d188bb9 c102509a 07ab2fba 858c337b` で 5 commit の実在照合、`git merge-base --is-ancestor` で未着地 7 commit（ca8d3d82 / ab1abc55 / 7004c49e / 762c79b3 / 86cc64fe / 0b46de87 / ce66a68d）が HEAD に含まれないことを確認、各 run の `accepted_work.json` の candidate_sha と判定表の run_id 対応を突合。
+
+## 2026-10-30 — LOOP 候補接続の維持方針を現状維持に確定（WP-S2-2）
+
+milestones.md 実行波 WP-S2-2。WP-S2-1 の判定（接続は機能している・維持で足りる、commit 8bb2cfcc）に基づき、plan 残課題を LOOP 候補集合へ継続的に取り込む経路の方針を (a) 現状維持 に確定した。LOOP.md の候補源への docs/plan/ 追加（b）は管理印（loop-md:spec v3）削除＝owner 判断を伴うが判定上不要のため起こさず、接続不全時の是正案（c）は対象事象が観測されていないため成立しない。owner 判断事項は発生していない。観測 gap G1（重複並列 claiming・dispatch 側）/ G2（worktree venv・runner 側）/ G3（未着地候補・harness/TAS 側）は解除条件つきで milestones.md に記録し、本波では着手しない。S2 波は両 WP の記録完了で着地待ち。着地後は plan 由来残課題の有無を確認して LOOP の通常候補順へ戻り、S3 は所有者の明示指示が前提。charter の MS status は変更していない。
+
+- **Verification**: LOOP.md・.concept/charter.yml の無変更を git diff で確認（loop-md:spec v3 印は残存）、方針記録と AUTOMATION.md の driver 構成（TAS が dispatch と着地、Woodpecker が CI gate）の突合で矛盾なし、milestones.md の「WP-S2-2 方針記録」と long-term-direction.md の現在地・段階表 S2 行の突合。
+
+## 2026-10-30 — CODEBASE_ANALYSIS.md を現行コードと同期（解決済み欠陥の台帳反映）
+
+fork の欠陥台帳 `docs/CODEBASE_ANALYSIS.md` について、オープンと記載されていた指摘のうち 6 件（H1 認証ヘッダ平文ログ、H2 prompt_worker 例外ガード、H3 /interrupt TOCTOU、H6 マイグレーション前ロック、H7 LoadImage 無音フレーム破棄、M4 progress_state 再送レート制限）が現行コードで解決済みであることを実コード再読と `git log -S` で裏取りし、根拠 commit（`fd7bfcd3` フォーク対応 / `985fb9d6` 上流 #14774 / `c8b61a95` / `19e1058f` #16295）付きで解決記載に更新した。現存は unblockedEvent 無タイムアウト待ち（`graph.py:290`）と audio 系 F821 2件（`audio/dit.py:190` / `audio/autoencoder.py:94`）のみ。H8 は `sub_quadratic_attention.py` 削除済みのため対象縮小、`flux/model.py` の旧指摘行は上流書き換えで要再確認と記録。フォーク固有コミット数は 63（`a402fd40^2..HEAD`、2026-10-30 実測）、unit スイート実測は 1923 passed / 0 failed / 72 skipped（`make test` 約6分）。コード・charter・LOOP.md は変更していない。
+
+- **Verification**: `make test` で 1923 passed / 0 failed / 72 skipped（1995 collected）、`git log -S "keeping the worker alive" -- main.py` 等で解決 commit の実在照合、`sed` による `server.py` / `comfy_api_nodes/util/request_logger.py` / `app/database/db.py` / `comfy_execution/graph.py` / `comfy/ldm/audio/*.py` の現行コード再読、`git diff` で変更が `docs/CODEBASE_ANALYSIS.md` と本ログのみであることを確認。
+
+## 2026-10-30 — CODEBASE_ANALYSIS.md の flux/model.py 旧指摘を現行コードで再確認
+
+前エントリで「要再確認」と記録した flux/model.py の旧指摘（死に lambda + zeros 初期化依存の脆弱な順序）を、現行コード再読と git 履歴で判定した。(1) 死に lambda（`lambda a: 0 if a == 0 else a + txt.shape[1]` の式文、結果を捨てる）は上流 44f1246c（#12905 flux 2 klein kv cache）が導入し、fork 5bceba74（PR #7、2026-09-27）が除去済み。現行ファイルの唯一の lambda は `:268` で map 結果を `modulation_dims_combined` に格納して使用しており指摘対象外 → **解決済み**。(2) zeros 初期化依存の脆弱な順序は `process_img` の現行 `:337-341` に**現存** — `img_ids[:,:,0]` を ch1 がゼロの状態で読むため、行順序の入れ替えで ch0 が暗黙に h 位置 + index に変わる（現行動作は正しい、潜在リスク）。upstream 継承のため台帳方針通り upstream PR 経路で追跡し、本リポではコード変更しない。台帳 §2.3 row 4 / H8 行 / §3 Low 死にコード除去行 / ヘッダ更新行に反映。
+
+- **Verification**: `git log -S "lambda a: 0 if a == 0 else a + txt.shape[1]" -- comfy/ldm/flux/model.py` で 44f1246c（追加）/ 5bceba74（除去）を実在照合、`git show 5bceba74 -- comfy/ldm/flux/model.py` で除去 diff を確認、現行 `sed` による `comfy/ldm/flux/model.py:268-269` / `:337-341` の再読、`make test`（docs-only のため回帰なし裏取り）。
+
+## 2026-11-03 — 長期計画・マイルストーン整備（所有者指示 OI-20261103-32）
+
+所有者の長期計画整備指示に従い、既存の正本（`.concept/charter.yml`）を基準に実行用の分解を整備した。`docs/MILESTONES.md` を新設し、charter の MS-001..MS-003 を `## MS-00X:` 形式（Outcome / Acceptance / Evidence / Status・依存・次の一手）で実行可能な単位として索引化し、直近の約30分枠（WP-A1: alembic upgrade head の実走）を明記した。charter には planning 入口（long-term-direction / milestones / MILESTONES）、各 milestone の depends_on・exit_criteria・next_action・evidence を追加し、旧記載だった MS-003 deliverables「固定 14 ファイル構成」を現構成（追跡3ファイル + runtime 非追跡ガード）へ修正した。`REPO_METADATA.json` は charter と `docs/plan/milestones.md` の投影として source_hash（git blob ID）・updated_at・verified_at を再計算した。
+
+- **Verification**: 指定構造検証スクリプト（`VERIFY_PLANNING`）が `planning structure verified; semantic acceptance remains separate` で exit 0。charter は yaml parse 成功。追跡構成は `git ls-files .concept` で charter.yml / autopilot.yml / ontology_budget.yml の 3 ファイルを確認。
+- 未了: MS-002 の alembic 実走証拠（WP-A1）と README 実態一致判定（WP-A2）、MET-001 の再観測（WP-C2）は未実行・未取得。MS-002 / MS-003 は in_progress、MS-001 は achieved（charter status=done と MET-001 記録 2026-10-10 が根拠）。
+
+## 2026-11-07 — WP-A1 alembic 受入証拠の永続化（recovery run 20261107-235007-331852）
+
+TAS run-853297c93e02（child 20261107-233514-229391）は WP-A1 を実行したが、定義が
+`authorized_observation`（評価器構造上 supported にできず）＋ run レポートが worker
+stdout のみで全 criteria unverified・評価 40 となった。本 recovery run で隔離一時 DB
+（/tmp、ini 上書き、`user/comfyui.db` は実行前後とも不在）に対する実行を実施し直し、
+コマンド・exit code・heads/current 出力・stepwise 8-revision トレース・DB 終状態を
+`docs/plan/evidence/wp-a1-alembic-chain.md` として永続化した。MS-002 の charter 反映
+（WP-A2）は別枠のまま。
+
+- **Verification**: `upgrade head` exit 0（DB ファイル不在確認後の空 DB から）、
+  `heads`/`current` = `0008_missing_content_age (head)`、stepwise 8×`upgrade +1`
+  exit 0、`alembic_version` 行 = 0008、テーブル 6+alembic_version。元 run の失敗分類は
+  評価証拠窓であって連鎖自体の失敗ではない。
+
+## 2026-11-11 — 長期計画・マイルストーン整備（所有者指示 OI-20261111-12）
+
+計画スパインを main で再観測した事実に合わせて更新した。長期方針（`docs/plan/long-term-direction.md`）に「優先順・依存・出口条件・次の一手」の節を追加し、`.concept` 同期行の旧乖離記載（旧「固定 14 ファイル構成」）は WP-C1（2026-11-03 の eadbeeeb で着地済み）で解消済みと記載を改めた。アセット永続化行と `docs/MILESTONES.md` の MS-002 は、WP-A1/WP-A2 の成果（6d8fbffd / 886ec49a / ae41a228）が未着地ブランチにのみ存在し main には無いことを明記し、status は据え置いた（MS-002 は charter どおり active）。直近の約30分枠は WP-A1 から WP-C2（`make test` の1回実測と MET-001 記載更新）へ更新。`REPO_METADATA.json` は `repository_metadata_format.py` の refresh / check で source_hash と verified_at を再生成した。
+
+- **Verification**: `VERIFY_PLANNING` が `planning structure verified; semantic acceptance remains separate` で exit 0、`repository_metadata_format.py check` / `check-index` が success。観測事実: `git ls-files .concept` = 3 ファイル、`.concept/*.yml` の yaml parse 3/3 OK、runtime 12 ファイルの check-ignore 12/12、`alembic_db/versions` に 0001..0008、main の `alembic_db/README.md` は 4 行。
+- 未了: MET-001 の再観測（WP-C2）は未実行。MS-002 の受入証拠は未着地のままで、default 着地までは active。charter の status は変更していない。
+
+## 2026-11-23 — PR #63 auto_merge_blocked の原因は tas_autopilot 側チェック登録漏れ
+
+inbox-care 調査（run 20261122-175820-206928）で PR #63 の「failed CI」通報を検証した。
+PR の CI は実際には green（`ci/woodpecker/pr/woodpecker` SUCCESS、head
+f7139216 一致、producer tas-bot）。`auto_merge_blocked` は tas_autopilot
+`post_dispatch.py` が origin slug `jinno2/ComfyUI` を required-check 登録テーブルに
+持たず、未登録リポの PR CI を failed 扱いにするため（PR が `.woodpecker.yml` を
+base→head で変更しているため CI 期待判定も真）。登録は repo 外のため
+`docs/llm-wiki/relations.md` の tas_autopilot 節に follow-up を記録し、証拠
+（gh 出力・出典 excerpt・sha256）は
+`docs/plan/evidence/20261123-pr63-outcome-check-registration.md` に永続化した。
+あわせて MS-003 `intent:` 行のインデクト欠落で不通だった `.concept/charter.yml`
+を修復（yaml parse exit 0）。
+
+- **Verification**: `gh pr view 63` rollup SUCCESS / `gh api .../status` combined
+  success（GraphQL creator=tas-bot）/ `git diff --stat base head -- .woodpecker.yml`
+  = 5 insertions, 21 deletions / `yaml.safe_load('.concept/charter.yml')` exit 0。
+- 境界: tas_autopilot の登録テーブル修正は本リポの書込範囲外（follow-up 参照）。
