@@ -22,11 +22,22 @@
 4. **commit** — `git add` は変更ファイルのみ・1 件（例: `fix: <1行要約>`）。
 5. **完了報告** — 変更ファイル・検証結果・残課題を最終出力に。
 
+## 規律順守メンテ
+
+TAS inbox に `kind=doc_bloat` の項目が無く、本リポに `.scope/compliance.yaml` がある run は、候補確定より先にこの分岐を実行する（1 run = 1 分岐・他の改善と混ぜない）。scope ファイルのない run はこの分岐を飛ばす。
+
+- **検査**: `~/contracts/harness/tools/registry_compliance_check.py --scope --target . --format json`（contracts checkout は読み込みのみ。ツールや checkout が無い環境・exit 1 は内部エラー — 原因を残課題に書いて中断レポート）。
+- **修正**: exit 3 は報告の fix_instruction に従い、**scope 宣言内のファイルだけ**を修正する。scope 外の既存ファイルは遡及整備しない。1 run で直せない量は「時間分割」の規則に従い、残りを残課題にする。
+- **確認**: 修正後、同じ検査で exit 0 を確認してから通常の手順で検証・commit する。緑化のための scope からの当該ファイル削除は禁止（scope 縮小は owner 判断）。
+- **PASS時**: 変更を作らず終える。`.scope/compliance.yaml` への 1 件の拡大追記は次の run の候補にできる（拡大も「宣言したら直す」のコミット）。
+- **境界**: 他リポの LOOP・scope 宣言は触らない。
+
 ## doc-bloat回復
 
 TAS inbox に `kind=doc_bloat` の項目がある run は、その文書整理を最優先で実行する（1 run = 1 分岐・他の改善と混ぜない）。
 
 - **対象**: md 文書の統治ゾーン（root・docs/）における語彙外の文書。当該リポの `spec.docTaxonomy` 登録（contracts registry・exemptGlobs / confirmedKeeps）と凍結参照の非保護規則に従い、**現在形へ整理**する。
+- **統合**: 逐語正本は git 履歴。廃棄する文書は llm-wiki（`docs/llm-wiki/log.md`）へ日付・検証つきエントリで統合し、復元コマンド（`git show <commit>:<path>`）を残す。
 - **保持**: 最新の正本へ必要な事実だけを反映し、旧内容は削除する。履歴、要約、archive、backup、pointerを別の場所へ複製しない。法令・契約・規制・監査で必須の署名済み証跡だけは、Contractsの隔離保持規則に従う。
 - **境界**: プログラム（コード・テスト・ツール）が参照する md は触らない。未完了・人間判断待ちの項目は残す（fail-closed）。
 - **検証**: 整理後に違反候補の再照合を行い、残件を完了報告に記す。
