@@ -6,7 +6,7 @@
 
 ## 現行状態
 
-- 優先順: P1 の MS-002 WP-A2 → P2 の MS-003 WP-C2。両方が charter を更新するため直列に行う。
+- 優先順: MS-003 WP-C0（追跡境界の復元・make test 回帰の最優先）→ P1 の MS-002 WP-A2 → P2 の MS-003 WP-C2。charter を更新する WP は直列に行う。
 - WP-A1 は完了。隔離 DB の `upgrade head` と `current` が単一 `0008_missing_content_age` になった証拠は [wp-a1-alembic-chain.md](evidence/wp-a1-alembic-chain.md) にある。
 - WP-A2 は main で README と migration の整合、同一候補 test の証拠が未確認。詳細は `docs/MILESTONES.md` MS-002。
 - WP-C1 は着地済み（2026-11-03、`eadbeeeb`）。WP-C2 の新鮮な MET-001 実測は未取得。
@@ -44,7 +44,24 @@
 - 未解決依存: (1) tas_autopilot 側の登録修正（外部 follow-up、`docs/llm-wiki/relations.md` 記録済み）、(2) PR #68（`88c457f0`）の着地、(3) commit `0261cdcf` の成果の着地、(4) commit `48a929c2` / `9b073fbc` の着地 — 再作成せず既存 TAS landing 経路で処理する。
 - 再開条件: 登録完了後に着地 blocked が再発しないこと。次の約30分作業は WP-A2 のまま。本 run は base tip `88c457f0` 上で直接作業して rebase 衝突構造を回避した。詳細は[長期方針の 2026-11-28 評価](long-term-direction.md#停止時評価--2026-11-28)を参照。
 
-## 次の一枠 — WP-A2（約30分）
+## 停止時評価 — 2026-11-30
+
+- 観測: 制御平面は `run-5707669ae112`（`prod-conservative` / `failed` / reason `unknown`、2026-11-18 評価）のまま変化なし。2026-11-28 評価後、PR #68（`88c457f0`）は `061577c9` として、PR #69 相当の孤児ブランチ `tas/auto/4b4cfc7bb619` は owner 手動着地 `48f9f325`（2026-11-30T03:22 JST）として main へ着地し、本評価時点で open PR なし（`gh pr list` 実測）。2026-11-30 の失敗: 00:28Z bug-fix aborted（interactive session active）、01:15Z / 07:41Z bug-fix（final stage evaluation or landing failed）、06:17Z care `20261130-061755-297978`（worker commit `9fa73c55`・次枠 WP-C0 提案）と 12:29Z care `20261130-122954-603762`（worker commit `95e72c42`・WP-A2 維持）はいずれも着地の ff-merge が diverging、続く rebase が `REPO_METADATA.json` / `docs/plan/*` で衝突して失敗。孤児 `0513878a` / `9fa73c55` / `95e72c42` はいずれも main の祖先でない。
+- 判定: 停止原因は repo 外（tas_autopilot `post_dispatch.py` の `_REQUIRED_CHECK_*` テーブルへの `jinno2/ComfyUI` 未登録による全 PR auto-merge block。#68/#69 は owner 手動着地）。着地失敗の直接原因は、未着地孤児 commit を含まない新 base `48f9f325` 上での計画ファイル群の再編集による rebase 衝突で、本 run は現 base tip 上で直接作業して回避した。
+- repo 内の確認された欠陥: #55 `3b4784fb`（2026-11-17 着地）が `.concept` runtime 生成物 11 ファイル（ambiguities.yml, claims.ndjson, conflicts.yml, decisions.md, invariants.yml, mappings.yml, ontology.yml, ontology_metrics.json, run_state.json, term_queue.yml, tombstones.yml）を再追跡した。main `48f9f325` で `git ls-files .concept` = 14 ファイル、runtime 11 ファイルの `git check-ignore` が不成立（rc=1 ×11、本評価の実測）で `tests-unit/concept_metadata_tracking_test.py` の `test_runtime_metadata_is_ignored` は 11 パラメータ不合格（conftest が torch を要求するため本 worktree では pytest 実行不可、ガードと同値の git 実測で検証）。CI の PR 経路は `.woodpecker.yml` が 4 ファイルのみ選別するため green のまま。`make test` は main で 0 failed を満たさない。
+- 計画: 維持しつつ改訂する。目的・milestone 状態・優先順の枠組みは不変だが、LOOP.md の候補順（1. make test の失敗）に従い、直近の一枠を WP-A2 から WP-C0（追跡境界の復元）へ変更し、WP-A2 は後続枠へ繰り下げる。孤児 `9fa73c55` の WP-C0 提案を独立検証のうえ採用し、`95e72c42` の不採用判断（WP-A2 維持）は、独立検証した回帰と LOOP 候補順に照らして本評価で覆した。
+- 未解決依存: (1) tas_autopilot 側の slug 登録修正（外部 follow-up、`docs/llm-wiki/relations.md` 記録済み）、(2) 孤児 commit `0513878a` / `9fa73c55` / `95e72c42` / `48a929c2` / `9b073fbc` / `0261cdcf` の着地（再作成せず既存 TAS landing 経路）。
+- 再開条件: tas_autopilot への `jinno2/ComfyUI` 登録完了後、TAS が既存経路で dispatch を継続し、着地 blocked が再発しないこと。次の約30分作業は WP-C0。停止解除・mode 変更・host 割当は本リポジトリの権限外。詳細は[長期方針の 2026-11-30 評価](long-term-direction.md#停止時評価--2026-11-30)を参照。
+
+## 次の一枠 — WP-C0（約30分）
+
+- 目的: #55（`3b4784fb`、2026-11-17 着地）が再追跡した `.concept` runtime 生成物 11 ファイルの Git 追跡を解除し、MS-003 の追跡境界（seed 3 ファイル追跡・runtime 12 ファイル除外）を復元する。
+- 作業: runtime 11 ファイル（ambiguities.yml, claims.ndjson, conflicts.yml, decisions.md, invariants.yml, mappings.yml, ontology.yml, ontology_metrics.json, run_state.json, term_queue.yml, tombstones.yml）を `git rm --cached` し、`.gitignore` の既存除外規則で `git check-ignore` が成立することを確認する。charter・docs の記載は既に境界構成を正本とするため、文書変更は不要。
+- Acceptance: `git ls-files .concept` が charter.yml / autopilot.yml / ontology_budget.yml の 3 ファイルのみ。runtime ファイルの `git check-ignore` が 12/12 成立（archive/ontology.snapshots/ontology.yml を含む）。`pytest tests-unit/concept_metadata_tracking_test.py -q` が全合格。同一候補の `make test` が 0 failed。
+- 依存: なし。#55 由来の概念 sync 実行波の成果（文書内容）は消さず、Git 追跡だけ解除する。
+- 完了時: MS-003 の charter evidence と `docs/MILESTONES.md` を実測に合わせて更新し、metadata formatter を再実行する。WP-A2 を次の枠に戻す。
+
+## 後続 — WP-A2（約30分、WP-C0 の後）
 
 - 目的: CFLT-ASSETPERSIST-001 の main 上の状態を確認し、MS-002 を証拠に基づいて確定する。
 - 作業: `alembic_db/README.md` と versions 0001〜0008 を照合する。必要なら隔離 DB で `alembic upgrade head` / `alembic current` を確認し、同一候補に対する有効な `make test` 結果を確認する。
