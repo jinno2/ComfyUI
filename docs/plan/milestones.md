@@ -1,17 +1,18 @@
 # ComfyUI fork — 現行実行波
 
-目的・状態の正本: [`.concept/charter.yml`](../../.concept/charter.yml)。長期方針: [long-term-direction.md](long-term-direction.md)。実行用分解: [`../MILESTONES.md`](../MILESTONES.md)。この文書は現在の WP とその依存を持ち、過去の実行波と WP-A1/A2、WP-C1/C2 の定義・ID・証拠要件も記録する。過去の記録は現行状態として再利用しない。
+目的・状態の正本は [`.concept/charter.yml`](../../.concept/charter.yml)。[長期方針](long-term-direction.md) に停止時評価、[実行用マイルストーン](../MILESTONES.md) に現行状態と次の一枠を置く。本書は WP の手順、依存、過去の実行波の ID と根拠を保持する。
 
 <!-- BEGIN: GENERATED -->
 
-## 現行状態
+## 実行順と取得済みの証拠
 
 - 優先順: MS-003 WP-C0（追跡境界の復元・make test 回帰の最優先）→ P1 の MS-002 WP-A2 → P2 の MS-003 WP-C2。charter を更新する WP は直列に行う。
+- 停止時の判断と再開条件は [2026-12-03 の評価](long-term-direction.md#停止時評価--2026-12-03) を参照。以下の旧評価は当時の観測。
 - WP-A1 は完了。隔離 DB の `upgrade head` と `current` が単一 `0008_missing_content_age` になった証拠は [wp-a1-alembic-chain.md](evidence/wp-a1-alembic-chain.md) にある。
 - WP-A2 は main で README と migration の整合、同一候補 test の証拠が未確認。詳細は `docs/MILESTONES.md` MS-002。
 - WP-C1 は着地済み（2026-11-03、`eadbeeeb`）。WP-C2 の新鮮な MET-001 実測は未取得。
 - WP-S2-1 / WP-S2-2 の記録は、plan 由来候補の参照（14 run 中13）と選択・実行（14 run 中10）を根拠に、TAS dispatch の接続を現状維持とした。追加の LOOP 変更は不要との判断で、LOOP 管理印は変更しない。
-- WP-S2 の記録コミット `8bb2cfcc` / `eb51e196` は現在の default HEAD `f3fbf32f` の祖先ではない。記録の実行結果と方針はあるが、default 着地は未確認のため M-S2 は verifying。
+- WP-S2 の記録コミット `8bb2cfcc` / `eb51e196` は、2026-12-03 にローカル `origin/main` `9d5da807` と `git merge-base --is-ancestor` で照合し、いずれも exit 1。記録の実行結果と方針はあるが、default 着地は未確認のため M-S2 は verifying。
 
 ## 停止時評価 — run-5707669ae112
 
@@ -53,13 +54,14 @@
 - 未解決依存: (1) tas_autopilot 側の slug 登録修正（外部 follow-up、`docs/llm-wiki/relations.md` 記録済み）、(2) 孤児 commit `0513878a` / `9fa73c55` / `95e72c42` / `48a929c2` / `9b073fbc` / `0261cdcf` の着地（再作成せず既存 TAS landing 経路）。
 - 再開条件: tas_autopilot への `jinno2/ComfyUI` 登録完了後、TAS が既存経路で dispatch を継続し、着地 blocked が再発しないこと。次の約30分作業は WP-C0。停止解除・mode 変更・host 割当は本リポジトリの権限外。詳細は[長期方針の 2026-11-30 評価](long-term-direction.md#停止時評価--2026-11-30)を参照。
 
-## 次の一枠 — WP-C0（約30分）
+## 次の一枠 WP-C0
 
 - 目的: #55（`3b4784fb`、2026-11-17 着地）が再追跡した `.concept` runtime 生成物 11 ファイルの Git 追跡を解除し、MS-003 の追跡境界（seed 3 ファイル追跡・runtime 12 ファイル除外）を復元する。
-- 作業: runtime 11 ファイル（ambiguities.yml, claims.ndjson, conflicts.yml, decisions.md, invariants.yml, mappings.yml, ontology.yml, ontology_metrics.json, run_state.json, term_queue.yml, tombstones.yml）を `git rm --cached` し、`.gitignore` の既存除外規則で `git check-ignore` が成立することを確認する。charter・docs の記載は既に境界構成を正本とするため、文書変更は不要。
-- Acceptance: `git ls-files .concept` が charter.yml / autopilot.yml / ontology_budget.yml の 3 ファイルのみ。runtime ファイルの `git check-ignore` が 12/12 成立（archive/ontology.snapshots/ontology.yml を含む）。`pytest tests-unit/concept_metadata_tracking_test.py -q` が全合格。同一候補の `make test` が 0 failed。
-- 依存: なし。#55 由来の概念 sync 実行波の成果（文書内容）は消さず、Git 追跡だけ解除する。
-- 完了時: MS-003 の charter evidence と `docs/MILESTONES.md` を実測に合わせて更新し、metadata formatter を再実行する。WP-A2 を次の枠に戻す。
+- 約30分の作業: ベース SHA と追跡 14 件を確認（5分）。seed 以外の runtime 11 ファイル（ambiguities.yml, claims.ndjson, conflicts.yml, decisions.md, invariants.yml, mappings.yml, ontology.yml, ontology_metrics.json, run_state.json, term_queue.yml, tombstones.yml）を `git rm --cached` で追跡から外す（10分）。Git の追跡・除外結果とガードを確認し、対象 SHA と結果を記録する（15分）。
+- 枠内の確認: `git ls-files .concept` が charter.yml / autopilot.yml / ontology_budget.yml の3ファイルのみ。ガードの `CONCEPT_RUNTIME` にある12ファイルすべてが `git check-ignore -q` で exit 0（archive/ontology.snapshots/ontology.yml を含む）。`python -m pytest tests-unit/concept_metadata_tracking_test.py -q` が15件合格。確認結果はいずれも同じ候補に結び付ける。
+- Acceptance: 枠内の確認がすべて合格し、同一候補の `make test` が 0 failed。収集エラーやタイムアウトは pending。全件の実測が枠内に収まらなければ、既存の許可済み検証枠で同じ候補の結果を回収する。必要なテスト環境は `requirements.txt` と `tests-unit/requirements.txt` を参照。
+- 依存: TAS が再開し、既存の検証環境を利用できること。`.gitignore` の既存規則を使い、runtime のローカルファイルと #55 の履歴を保持する。
+- 完了時: MS-003 の charter evidence と [実行用マイルストーン](../MILESTONES.md#ms-003-concept-synchronization) を実測に合わせ、metadata formatter を再実行する。WP-A2 を次の枠に戻す。
 
 ## 後続 — WP-A2（約30分、WP-C0 の後）
 
@@ -71,7 +73,7 @@
 
 ## 後続 — WP-C2（約30分）
 
-- `make test` を一度実行し、passed / failed / skipped と対象 SHA を記録する。MET-001 をその実測へ合わせ、MS-003 の状態は charter の exit criteria と証拠に従って確定する。
+- 対象 SHA、実行条件、`make test` の passed / failed / skipped を記録する。WP-C0 または WP-A2 の結果は同じ候補と条件であれば再利用できる。MET-001 を実測に合わせ、MS-003 の状態は charter の exit criteria と証拠に従って確定する。
 - WP-A2 の charter 更新後に着手する。過去の観測値は現在値へ転用しない。
 
 ## 計画接続の判定 — WP-S2-1 / WP-S2-2

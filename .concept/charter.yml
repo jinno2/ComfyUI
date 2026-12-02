@@ -5,7 +5,7 @@ planning:
   current_wave: "docs/plan/milestones.md"
   executable_milestones: "docs/MILESTONES.md"
   status_vocabulary: "本書の milestone status は done / active / planned。docs/MILESTONES.md は同じ状態を achieved / in_progress 等（DoD 指定の語彙）で表記する。"
-  note: "本書の product_goal が目的・非目標・成功条件の正本。docs/plan/long-term-direction.md は見直し記録と現在地（現状との差・到達段階）、docs/plan/milestones.md は約30分の実行波、docs/MILESTONES.md は MS-### 形式の実行用分解（正本への相対リンク）。"
+  note: "本書の product_goal が目的・非目標・成功条件の正本。docs/plan/long-term-direction.md は停止時評価と到達段階、docs/plan/milestones.md は約30分の作業手順、docs/MILESTONES.md は MS-### 形式の実行用分解（正本への相対リンク）。"
 
 product_goal:
   north_star: "上流 Comfy-Org/ComfyUI のローカル fork として、画像・動画・3D・音声生成に対応するモジュラー型ノードグラフ AI コンテンツ生成エンジンを、上流へ自動追従しない恒久自律開発で画像生成研究のために安定提供し続ける（推定）"
@@ -34,16 +34,17 @@ milestones:
       - type: "test"
         target: "make test"
     priority: "P0"
-    status: "done"
-    depends_on: []
+    status: "active"
+    depends_on: ["WP-C0 (MS-003) の追跡境界復元"]
     exit_criteria:
-      - "make test が 0 failed（最新記録: 2026-10-10 1930 passed / 0 failed / 74 skipped）"
+      - "make test が 0 failed"
       - "Woodpecker gate（Ruff + tests-unit 選別）が PR と main push で green"
-    next_action: "維持のみ。新規の改善は LOOP.md の候補順に従い、この milestone には新たな成果を追加しない"
+    next_action: "WP-C0 の復元後に同一候補の make test と、対象 SHA が特定できる既存の Woodpecker PR / main push 結果を確認する。基盤の再実装は不要"
     evidence:
       - "Makefile に install/build/run/start/test/lint の標準ターゲットが存在（2026-11-03 観測）"
       - ".woodpecker.yml が pull_request / main push で Ruff + tests-unit を選別実行（2026-11-03 観測）"
       - "GitHub Actions 無効・Woodpecker 有効の運用記録: AUTOMATION.md Status"
+      - "2026-10-10 の make test は 1930 passed / 0 failed / 74 skipped。PR 側の green 実測は docs/plan/evidence/20261123-pr63-outcome-check-registration.md。現行の全件合格と main push 側の結果は pending"
 
   - id: "MS-002"
     name: "Asset persistence layer integrity"
@@ -84,12 +85,13 @@ milestones:
     exit_criteria:
       - ".concept/*.yml の yaml parse が成功する"
       - "git ls-files .concept が charter.yml / autopilot.yml / ontology_budget.yml の 3 ファイルと一致し、非追跡 runtime 12 ファイルが check-ignore される"
-    next_action: "WP-C0（docs/plan/milestones.md）: #55（3b4784fb、2026-11-17 着地）が再追跡した .concept runtime 生成物 11 ファイルの Git 追跡を解除して seed 3 ファイル追跡・runtime 12 ファイル除外の境界を復元し、ガードテストを合格させる（約30分・最優先）。WP-C2 の MET-001 実測は WP-C0 の後に行う"
+    next_action: "WP-C0（docs/plan/milestones.md）: #55（3b4784fb、2026-11-17 着地）が再追跡した .concept runtime 生成物 11 ファイルの Git 追跡を解除する。seed 3 ファイル・runtime 除外 12/12・ガード全合格を約30分枠で確認し、同一候補の make test 証拠を回収する。WP-C2 は WP-A2 の後"
     evidence:
       - "820d2ae4 (#43) で runtime 生成物 12 ファイルの Git 追跡を解除し、追跡は 3 ファイルになった（git ls-files .concept 実測）"
       - "ガードテスト tests-unit/concept_metadata_tracking_test.py が追跡/除外の回帰を検査する"
       - "旧記載だった deliverables『固定 14 ファイル構成』は 2026-11-03 に現構成へ修正した（未了の乖離は解消）"
       - "2026-11-30 再観測（main 48f9f325）: #55 が runtime 11 ファイルを再追跡し、git ls-files .concept = 14 ファイル、runtime 11 ファイルの check-ignore が不成立（rc=1 ×11）で境界が回帰中。820d2ae4 の 3 ファイル追跡は過去観測。WP-C0 で復元する"
+      - "2026-12-03 再観測（origin/main 9d5da807）: 追跡 14 ファイル、通常の check-ignore は 1/12、--no-index では 12/12。ガード実測は 4 passed / 11 failed。既存の除外規則を使って WP-C0 で追跡境界を復元する"
 
   - id: "MS-004"
     name: "フォーク状態の可視化"

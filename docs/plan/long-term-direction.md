@@ -1,6 +1,6 @@
 # ComfyUI fork — 長期方針
 
-再確認: 2026-11-30（基準: `origin/main` @ `48f9f325`）。目的・成功指標・非目標とマイルストーン状態の正本は [`.concept/charter.yml`](../../.concept/charter.yml)。本書は現状との差、優先順、到達段階を示す。実行可能な受入条件と次の一手は [`../MILESTONES.md`](../MILESTONES.md) を参照し、詳細を重複して管理しない。
+再確認: 2026-12-03（JST、ローカル `origin/main` @ `9d5da807`）。目的・成功指標・非目標・マイルストーン状態の正本は [`.concept/charter.yml`](../../.concept/charter.yml)。本書は現状との差、優先順、到達段階を示す。受入条件と次の一手は [実行用マイルストーン](../MILESTONES.md) を参照。
 
 ## 目的と境界
 
@@ -12,10 +12,10 @@ charter の推定 north star は、画像生成研究を起点に、画像・動
 
 | ID | 到達点・現状との差 | 状態・根拠 | 優先順・依存・出口 | 次の一手 |
 |---|---|---|---|---|
-| MS-001 | fork の基盤と CI gate を維持する。標準 Makefile ターゲットと Woodpecker 設定がある。 | achieved。charter の `done`、Makefile、`.woodpecker.yml`。 | P0、依存なし。charter の test と CI gate 条件を維持する。MET-001/002 の過去の記録を現在の実測へ読み替えない。 | 維持。新しい作業は通常候補選択に従う。 |
+| MS-001 | fork の基盤と CI gate を維持する。標準 Makefile ターゲットと Woodpecker 設定がある。 | 現行の全件テストは WP-C0 の回帰を含む。過去の全件テストと PR #63 の green は履歴。 | P0。WP-C0 の境界復元後に `make test` が 0 failed、Woodpecker の PR と main push が green。 | 同一候補の全件テストと対象 SHA の既存 CI 結果を照合する。 |
 | MS-002 | アセット永続化の実装はあるが、main 上の README 手順と受入証拠の整合は未確定。WP-A1 の隔離 DB 実行証拠は [`evidence/wp-a1-alembic-chain.md`](evidence/wp-a1-alembic-chain.md) にある。 | in_progress。WP-A2 成果の main 着地と同一候補 `make test` 証拠は未確認。 | P1、WP-A1 → WP-A2。隔離 DB migration、README と versions 整合、同一候補の test acceptance を満たし、charter に証拠を反映する。 | WP-A2 を約30分枠で実施。詳細は [milestones.md](milestones.md)。 |
-| MS-003 | `.concept` の追跡構成と runtime 除外は #55（`3b4784fb`、2026-11-17 着地）が runtime 11 ファイルを再追跡して回帰した状態（2026-11-30 再観測）。境界の復元が最優先で、MET-001 の再観測は復元後に整える。 | in_progress。2026-11-30 観測: `git ls-files .concept` = 14 ファイル、runtime 11 ファイルの check-ignore 不成立（rc=1 ×11）、ガードテスト相当の検証で 11 件不合格。2026-11-11 の 3 ファイル追跡は過去観測。 | P2 だが make test 全体を壊す回帰のため LOOP 候補順で最優先。charter の YAML・追跡・除外条件を復元し、MET-001 を復元後の test run と対象 SHA で記録する。 | WP-C0（追跡境界の復元）を次の一枠として実施する。WP-C2 は WP-A2 の後。 |
-| MS-004 | fork 固有コミット数と上流同期状態を新鮮な計測で把握する。現在のローカル upstream ref の鮮度は未確認。 | in_progress。新鮮な計測 claim は pending。 | P1、fresh upstream baseline が必要。charter の ForkUpstreamSync 計測条件を満たす。 | 新鮮な参照を利用できる既存の許可済み作業時に計測し、欠けた入力は unknown のままにする。 |
+| MS-003 | `.concept` を永続 seed 3 ファイルと非追跡 runtime に分ける。#55（`3b4784fb`）で runtime 11 ファイルが再追跡された。 | `9d5da807` で追跡 14 ファイル、runtime 除外 1/12。 | P2。全件テストに影響するため LOOP 候補順で最優先。YAML・追跡・除外条件とガードを確認する。 | [WP-C0](milestones.md#次の一枠-wp-c0) を実施する。WP-C2 は WP-A2 の後。 |
+| MS-004 | fork 固有コミット数と上流同期状態を新鮮な計測で把握する。 | ローカル `origin/main` の `a402fd40^2..origin/main` は 79。固定 upstream pin と同 ref の左右差は 0 / 64。上流の現在値は unknown。 | P1、鮮度が確認できる upstream ref が必要。charter の ForkUpstreamSync 計測条件を満たす。 | 許可済み作業で参照が利用できる時に、両方の SHA・計測時刻・左右差を記録する。 |
 | MS-005 | docs と実装の不一致を継続して解消する。今回、具体的な未修正の不一致は追加調査していない。 | planned。charter の手動レビュー条件が根拠。 | P2、依存なし。具体的な不一致を特定し、実装と文書を照合して解消する。 | LOOP の通常候補選択で具体的な候補が見つかった時に分解する。 |
 
 MS-001〜MS-005 の定義と状態は charter、実行可能な AC と次の一手は [`../MILESTONES.md`](../MILESTONES.md) に置く。項目の状態は charter の `done` / `active` / `planned` を同ファイルの語彙へ対応させる。
@@ -70,6 +70,13 @@ MS-001〜MS-005 の定義と状態は charter、実行可能な AC と次の一�
 - 未解決依存: (1) tas_autopilot 側の slug 登録修正（repo 外。`docs/llm-wiki/relations.md` の follow-up として記録済み）、(2) 孤児 commit `0513878a` / `9fa73c55` / `95e72c42` / `48a929c2` / `9b073fbc` / `0261cdcf` の着地（再作成せず既存 TAS landing 経路で処理）。
 - 判定: 計画を維持しつつ改訂する（新規不要、達成でもない）。目的・非目標・成功指標・milestone 状態は不変。ただし LOOP.md の候補順（1. make test の失敗）に従い、直近の約30分枠を WP-A2 から WP-C0（追跡境界の復元）へ変更し、WP-A2 は後続枠へ繰り下げる。孤児 `9fa73c55` が提案した WP-C0 を独立検証のうえ採用する（`95e72c42` は WP-C0 不採用・WP-A2 維持と記録したが、独立検証した回帰と LOOP 候補順に照らして本評価では WP-C0 を採るのが現状の事実に合う）。
 - 再開条件: tas_autopilot への `jinno2/ComfyUI` 登録完了後、TAS が既存経路で dispatch を継続し、着地 blocked が再発しないこと。次の約30分作業は WP-C0。停止解除・mode 変更・host 割当は本リポジトリの権限外。
+
+## 停止時評価 — 2026-12-03
+
+- **停止理由は `unknown`**。今回の制御平面入力は `last_execution=null`、`reason=unknown`。2026-12-01 09:58 UTC の直近 bug-fix run `20261201-095848-218612` は、worker stderr に「1800 秒無出力で watchdog が終了」、`exit_code.txt` に 1 と記録。確認できたのは当該 run の終了経路までで、無出力の原因と今回の停止との因果は未確認。
+- **着地経路**。ローカル `origin/main` の `9d5da807`（#70）には前回の計画改訂が含まれる。11月30日の旧ベースでの衝突は過去の個別障害。TAS のローカル `origin/main` `dfbfc97f80` の `tas_autopilot/control_plane/post_dispatch.py` では、ComfyUI の個別登録はなく、`336d4ee1cf` で導入された共通の Woodpecker context と `tas-bot` の組み合わせで未登録 slug を判定する。稼働中の TAS への反映と現行候補の着地は pending。
+- **計画を一部改訂する**。WP-C0 が対象とする追跡回帰は現行ベースでも再現した。runtime 12 ファイルの除外は `git check-ignore --no-index` で 12/12、通常の `git check-ignore` で 1/12、ガードの実測は 4 passed / 11 failed。WP-C0 → WP-A2 → WP-C2 の順を維持し、MS-001 は現行の全件テストと PR / main push の受入証拠が揃うまで in_progress に戻す。WP-A2 の README と同一候補テスト、MS-004 の新鮮な upstream 参照は未確認。
+- **再開条件**。TAS が既存運用で新しい dispatch を発行でき、最新のベースと実行予算を確認できること。着地は配備済みの CI 判定経路で、対象 PR head の Woodpecker 結果と TAS の着地結果を照合する。次の約30分枠は [WP-C0](milestones.md#次の一枠-wp-c0)。計画の配送、停止理由の解明、各マイルストーンの受入はそれぞれ別の証拠で判定する。
 
 ## 更新規則
 
