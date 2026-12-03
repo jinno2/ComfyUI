@@ -1,3 +1,7 @@
+## Planning and Evaluation
+
+At the start or resumption of work, when accepting a result, and before advancing a milestone, consult [ORDER.md](ORDER.md) and [EVAL.md](EVAL.md). Check the applicable criteria against evidence from the actual implementation, test results, and operations for the candidate under review.
+
 ## Engineering Style
 
 - Keep changes small and direct. Most fixes should touch the narrowest code path
