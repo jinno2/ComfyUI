@@ -364,3 +364,8 @@ base→head で変更しているため CI 期待判定も真）。登録は rep
   success（GraphQL creator=tas-bot）/ `git diff --stat base head -- .woodpecker.yml`
   = 5 insertions, 21 deletions / `yaml.safe_load('.concept/charter.yml')` exit 0。
 - 境界: tas_autopilot の登録テーブル修正は本リポの書込範囲外（follow-up 参照）。
+
+## 2026-12-04 — 計画入口から目的の正本を参照
+
+- ペルソナ視点の自己レビュー。ローカル利用者は現行の方針と実行マイルストーンへの導線を確認し、追加指摘なし。回帰テスト保守者は目的と成功条件の出典が長期方針と同じに見える点を指摘。`ORDER.md` に両方の参照を置き、リンク名で役割を示した。
+- 検証: 目的と成功条件へのリンクをGit上の既存ファイルと照合した。
