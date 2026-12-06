@@ -1,6 +1,6 @@
 ## Planning and Evaluation
 
-At the start or resumption of work, when accepting a result, and before advancing a milestone, consult [ORDER.md](ORDER.md) and [EVAL.md](EVAL.md). Check the applicable criteria against evidence from the actual implementation, test results, and operations for the candidate under review.
+At the start or resumption of work, when accepting a result, and before advancing a milestone, consult [docs/GOAL.md](docs/GOAL.md), [ORDER.md](ORDER.md), [EVAL.md](EVAL.md), and [docs/MILESTONES.md](docs/MILESTONES.md). Check the applicable criteria against evidence from the actual implementation, test results, and operations for the candidate under review.
 
 ## Engineering Style
 
