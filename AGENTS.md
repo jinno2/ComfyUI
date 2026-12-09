@@ -388,3 +388,5 @@ At the start or resumption of work, when accepting a result, and before advancin
 - In reviews, prioritize real user impact: crashes, wrong dtype/device behavior,
   memory regressions, broken model loading, workflow incompatibility, and noisy
   or misleading user-facing output.
+
+- 共通運用の仕組みへの接続: 共通の配置・形式・profile・skill呼出契約は tas-repository-standard（`registry/standards.yaml`）が所有し、標準の維持と適用は `repository-standard-maintenance` skill に従う。本ファイルはその接続点であり、共通ルールは複製しない。接続は `tools/check_agents_wiring.py` で検証する。
