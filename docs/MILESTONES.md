@@ -9,11 +9,43 @@ Plan-Status: in_progress
 
 本書は charter MS-001〜MS-005 の実行用分解。定義・優先順位・状態は charter が正本で、WP の手順は実行波を参照する。`achieved` には受入条件を満たした対象と証拠を付す。全項目の受入後に既存目的内の次の増分を検討し、目的の達成も確認できた場合に `Plan-Status: achieved` とする。
 
+## Plan and Work IDs
+
+| Plan ID | Plan node | Work IDs |
+|---|---|---|
+| COMFYUI-FORK-STABILITY | [ORDER](../ORDER.md): stable ComfyUI fork for image generation research | WP-C0, WP-A2, WP-C2 |
+
+Canonical plan: [ORDER](../ORDER.md). The Task Packet supplied no authorized business reference, so this plan follows the repository purpose.
+
+## Ready Work
+
+### Work WP-C0
+Status: ready
+Task: `.concept` の追跡を永続シード3ファイルに戻し、runtime metadata 12ファイルを既存のignore規則で除外する。詳細な手順は [現行実行波 WP-C0](plan/milestones.md#次の一枠-wp-c0) に従う。
+Acceptance: 同一候補で `git ls-files .concept` が `charter.yml`、`autopilot.yml`、`ontology_budget.yml` のみを返す。runtime 12ファイルが `git check-ignore -q` で除外され、`python -m pytest tests-unit/concept_metadata_tracking_test.py -q` と `make test` がともに0 failedで完走する。
+
+### Work WP-A2
+Status: waiting
+Task: `alembic_db/README.md` の手順を `versions/0001..0008` と照合し、同一候補のmigrationと `make test` の証拠でMS-002を判定する。WP-A1の隔離実行証拠は再利用条件を照合する。
+Acceptance: READMEの手順とmigration実態が一致し、同一候補に有効な証拠がない場合は一時SQLite DBで `alembic upgrade head` がexit 0、`alembic heads` と `alembic current` が単一headで一致する。対象候補の `make test` は0 failedで完走し、結果をSHA付きで記録する。
+
+### Work WP-C2
+Status: waiting
+Task: WP-A2の後、同一候補で有効な追跡・除外・専用テスト・`make test` の結果を再利用し、`.concept` の受入証拠とMS-003の状態をcharterおよび本書に反映する。
+Acceptance: charterと本書が同一候補SHAの観測・テスト結果を記録し、MS-003の状態がcharterのexit criteriaに一致する。必要証拠が欠ける、または失敗した場合は未達・pendingのまま根拠を残す。
+
+## Evidence and dependencies
+
+- WP-C0: 対象 `ba0e925621863502d19ebf960bb7f927da534325` で追跡14ファイル、runtime 11ファイルが追跡対象、通常の `git check-ignore` は12件中1件成功。2026-12-03の同一境界候補では専用テストが4 passed / 11 failed（exit 1）。現状は不合格で、再実行後の結果は未取得。
+- WP-C0着手条件: TASのready gateを通った後に通常開発をdispatchする。`.gitignore` の既存規則を使い、runtimeのローカル内容と履歴は保持する。
+- WP-A2着手条件: WP-C0完了後。隔離DBを使い、本番DBへ接続しない。
+- WP-C2着手条件: WP-A2完了後。WP-C0/WP-A2と同一候補・条件の有効な証拠は再利用し、候補が変わった場合だけ再計測する。
+
 ## 停止時評価と直近の一枠
 
 [長期方針の停止時評価](plan/long-term-direction.md#停止時評価)に、停止理由の観測、未解決の依存と再開条件を記録した。
 
-TAS から再開できたら、[WP-C0 の約30分の手順](plan/milestones.md#次の一枠-wp-c0)で追跡境界を復元し、Git の追跡・除外結果とガードを確認する。全件テストの受入条件と後続の順序は実行波を参照する。
+直近Workの状態と受入条件は上の WP-C0 カードが正本。作業手順と後続依存は[現行実行波](plan/milestones.md)を参照する。
 
 ## MS-001: Fork infrastructure stability
 

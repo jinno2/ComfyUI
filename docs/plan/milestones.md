@@ -13,6 +13,7 @@
 
 ## 次の一枠 WP-C0
 
+- **Plan Ref**: `COMFYUI-FORK-STABILITY`（[ORDER](../../ORDER.md)）。状態は `docs/MILESTONES.md` の WP-C0 カードが正本。
 - 目的: #55（`3b4784fb`、2026-11-17 着地）が再追跡した `.concept` runtime 生成物 11 ファイルの Git 追跡を解除し、MS-003 の追跡境界（seed 3 ファイル追跡・runtime 12 ファイル除外）を復元する。
 - 約30分の作業: ベース SHA と追跡 14 件を確認（5分）。seed 以外の runtime 11 ファイル（ambiguities.yml, claims.ndjson, conflicts.yml, decisions.md, invariants.yml, mappings.yml, ontology.yml, ontology_metrics.json, run_state.json, term_queue.yml, tombstones.yml）を `git rm --cached` で追跡から外す（10分）。Git の追跡・除外結果とガードを確認し、対象 SHA と結果を記録する（15分）。
 - 枠内の確認: `git ls-files .concept` が charter.yml / autopilot.yml / ontology_budget.yml の3ファイルのみ。ガードの `CONCEPT_RUNTIME` にある12ファイルすべてが `git check-ignore -q` で exit 0（archive/ontology.snapshots/ontology.yml を含む）。`python -m pytest tests-unit/concept_metadata_tracking_test.py -q` が15件合格。確認結果はいずれも同じ候補に結び付ける。
@@ -22,6 +23,7 @@
 
 ## 後続 — WP-A2（約30分、WP-C0 の後）
 
+- **Plan Ref**: `COMFYUI-FORK-STABILITY`（[ORDER](../../ORDER.md)）。状態は [WP-A2カード](../MILESTONES.md#work-wp-a2) が正本: waiting。
 - 目的: CFLT-ASSETPERSIST-001 の main 上の状態を確認し、MS-002 を証拠に基づいて確定する。
 - 作業: `alembic_db/README.md` と versions 0001〜0008 を照合する。必要なら隔離 DB で `alembic upgrade head` / `alembic current` を確認し、同一候補に対する有効な `make test` 結果を確認する。
 - Acceptance: migration 実行が exit 0、単一 head が一致、README が実装と一致、同一候補の `make test` が 0 failed。確認できない項目は pending とする。
@@ -30,6 +32,7 @@
 
 ## 後続 — WP-C2（約30分）
 
+- **Plan Ref**: `COMFYUI-FORK-STABILITY`（[ORDER](../../ORDER.md)）。状態は [WP-C2カード](../MILESTONES.md#work-wp-c2) が正本: waiting。
 - 対象 SHA、実行条件、`make test` の passed / failed / skipped を記録する。WP-C0 または WP-A2 の結果は同じ候補と条件であれば再利用できる。MET-001 を実測に合わせ、MS-003 の状態は charter の exit criteria と証拠に従って確定する。
 - WP-A2 の charter 更新後に着手する。過去の観測値は現在値へ転用しない。
 
