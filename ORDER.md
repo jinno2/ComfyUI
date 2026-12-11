@@ -1,5 +1,11 @@
 # ComfyUI の計画
 
+Plan ID: `COMFYUI-FORK-STABILITY`
+
+- 事業参照: none（今回のTask Packetに許可済み事業参照なし。リポジトリの目的は [.concept/charter.yml](.concept/charter.yml#product_goal) と [PURPOSE.md](PURPOSE.md) を参照）
+- 計画ノード: fork 固有基盤・アセット永続化・概念追跡境界を整合した状態で維持し、画像生成研究向けComfyUI forkを安定提供する。
+- 対象Work: WP-C0（ready）→ WP-A2（waiting）→ WP-C2（waiting）。各WorkのTask・Acceptance・Plan Refは [docs/MILESTONES.md](docs/MILESTONES.md) を参照。
+
 - [目的と成功条件の正本](.concept/charter.yml#product_goal)
 - [現在地と長期方針](docs/plan/long-term-direction.md)
 - [実行用マイルストーン](docs/MILESTONES.md)
@@ -7,7 +13,7 @@
 
 ## 現在の優先順
 
-[停止時評価](docs/plan/long-term-direction.md#停止時評価)では、追跡対象に戻った `.concept` の実行時ファイルが回帰テストを止めている。再開時は対象の `main` で追跡状態を確認し、[WP-C0](docs/plan/milestones.md#次の一枠-wp-c0) の境界復元から着手する。
+[停止時評価](docs/plan/long-term-direction.md#停止時評価)と対象commit `ba0e925621863502d19ebf960bb7f927da534325` の追跡状態で `.concept` の境界回帰を確認した。次は [WP-C0](docs/MILESTONES.md#work-wp-c0) の追跡境界復元から着手する。
 
 1. WP-C0でseed 3件の追跡、runtime 12件の除外、専用テスト15件を確認し、同じ候補の `make test` を完走させる。
 2. WP-C0の受入後、WP-A2で隔離SQLiteのmigrationとREADMEを照合する。続くWP-C2は実測で概念同期を受け入れる。作業条件は [実行手順](docs/plan/milestones.md) を参照する。

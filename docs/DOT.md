@@ -3,6 +3,8 @@
 対象repoは `ComfyUI` である。作業treeは実行基盤が割り当てたworktree/checkoutとし、共有checkoutの他writerの変更を壊さないこと。
 目的: PURPOSE - ComfyUI
 
+今回の計画接続: Plan `COMFYUI-FORK-STABILITY` → ready Work `WP-C0`。対象作業とAcceptanceの正本は [`docs/MILESTONES.md`](MILESTONES.md)、次の一手は [`docs/GOAL.md`](GOAL.md) とする。事業参照がTask Packetにない場合はリポジトリの目的から作業し、事業IDや定義本文を推測・複製しない。
+
 ## 任務・固定条件・権限
 
 - 任務と受入条件は対象repoの現行文書（`docs/GOAL.md`、`docs/MILESTONES.md`、`ORDER.md`、`EVAL.md`）と dispatch 指示が正本である。この1ファイルを起動・再開時に読み、任務の途中で目的を探し直さない。
