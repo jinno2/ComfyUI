@@ -25,6 +25,16 @@ Repository: comfyui
 - Observation: The 2026-09-26 fork investigation found the fork 515 commits ahead of upstream, mostly from upstream merges, with about 20 fork-specific commits. Re-measure after fetching upstream with `git log upstream/master..`.
 - Observation: No provider/consumer relationship with another repository is verified in the inspected imports, CLI calls, dependency declarations, generated artifacts, CI/configuration, or work rules. The 2026-09-26 parent review also confirmed that no such relationship had been verified.
 
+## tas-repository-standard
+- Status: confirmed
+- Relationship: provider/consumer — tas-repository-standard supplies the pinned shared repository-maintenance skill and commit-guard bundle; ComfyUI consumes the bundle for its registered-repository entrypoints and commit-time rules.
+- Responsibility: tas-repository-standard owns shared placement, rule format, and runner behavior. ComfyUI owns its repository-specific goal, milestones, worker guidance, rule configuration, and active worktree hook integration.
+- Canonical sources: `tas-repository-standard@1aa386135fb9fc0de84f4c3dc0be733f26af8e83:skills/repository-standard-maintenance/SKILL.md`; `ComfyUI:AGENTS.md`; `ComfyUI:COMMIT_GUARD.json`; `ComfyUI:tools/commit_guard.py`
+- Change rule: when the pinned bundle or shared standard revision changes, rerun the bounded rollout against the pinned assets, preserve ComfyUI-specific rules, and validate the canonical goal pointer and wiring before publishing.
+- Evidence: `ComfyUI:AGENTS.md` sha256:71fa2062e2cab57af250ac38156f7bd4161f5d55672a9c2ce3cb06b49ed0948b
+- Evidence: `tas-repository-standard:skills/repository-standard-maintenance/SKILL.md` sha256:a74791d3546e22fe64d318a1799b581a39f9695da17199f9d269da772bd43b7e
+- Observation: At ComfyUI commit `6d2c744ab0272a565e2b6530643f15399bcad0c7`, `docs/GOAL.md`, `docs/MILESTONES.md`, and `docs/DOT.md` were tracked; `tools/commit_guard.py` and `COMMIT_GUARD.json` were absent. The active target branch used the repository's configured origin; upstream remains read-only.
+
 ## tas_autopilot
 - Status: confirmed
 - Relationship: operator/operated — tas_autopilot's control plane dispatches this repo's autonomous runs and gates PR auto-merge through registered required-outcome check identities (post_dispatch.py).
