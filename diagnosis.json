@@ -1,0 +1,28 @@
+{
+  "root_cause": "TAS の self-pull が ComfyUI で設定 remote `origin` に対して `git fetch origin --quiet` を実行し、設定された per-repository timeout 120 秒を超えると `SubprocessTimeout` を `[pull_failed] git fetch origin timeout` として inbox に記録する。この失敗機構は確認できた。2026-12-12 09:28〜09:30 JST に ComfyUI と複数の別 repo の fetch timeout が同じ掃引中に並んでいるため、ComfyUI 固有の不具合より共有ホスト・fleet の負荷または通信遅延が有力。ただし失敗時の stderr、所要時間の実測値、ホスト負荷・通信記録がなく、fetch が120秒を超えた下位原因までは特定できない。現在の ComfyUI remote/branch 設定に不整合は見つからず、2026-12-18 には origin/main の FETCH_HEAD が更新されているため、恒常的な接続不能を示す証拠もない。",
+  "evidence": [
+    "`tas-autopilot --json inbox show 25600` の読み取り結果: read_only=true、kind=caretaker_chronic_failure、repo_id=ComfyUI、detail=`[pull_failed] git fetch origin timeout`、dedup_count=29、opened_at=2026-09-25T19:55:27、last_repeat_at=2026-12-15T23:11:28。inbox 行に保存された詳細はこの文言とcaretaker転送情報で、失敗時のstderrやhost_id/run_idは空。",
+    "`/home/jinno/tas_autopilot/tas_autopilot/control_plane/builtins.py:261-310`: `_ff_pull_impl` は追跡remoteを取得し、`_rc('fetch', remote, '--quiet', t=timeout)` を実行する。`SubprocessTimeout` を捕捉すると `PullOutcome('aborted', f'git fetch {remote} timeout')` を返す。",
+    "`/home/jinno/tas_autopilot/tas_autopilot/control_plane/daemon_git_sync.py:1338` は self-pull に `self.config.self_pull_timeout_seconds` を渡し、`:3543` 以降の `_file_pull_failed` は `pull_failed` をledgerに記録して同じdetailをinboxへfileする。",
+    "`/home/jinno/tas_autopilot/tas_autopilot/control_plane/subprocess_executor.py:180-200` は timed-out process group をdrainした後 `SubprocessTimeout` を送出する。設定値の経路は `/home/jinno/tas_autopilot/tas_autopilot/config_types.py:201,1018-1019` と `/home/jinno/tas_autopilot/tas_autopilot/control_plane/cli_daemon.py:109`。実設定 `/home/jinno/.config/tas_autopilot/config.toml:86` は `self_pull_timeout_seconds = 120`。",
+    "`journalctl --user -u tas-autopilot-daemon.service --since '2026-12-12 09:20:00' --until '2026-12-12 09:50:00' ...` の読み取り結果: 2026-12-12 09:28:49 ComfyUI、09:28:57 ProphetNet、09:29:04 MiyabiGithub、09:29:17 agent-orchestrator-planning-conflict、09:29:33 agent-skill-porter、09:30:04 ai-hub-nops-landing-publish のfetchがそれぞれ120秒でtimeout。09:32:17のsweep集計はrepos=352, failed=8, interrupted=true。別repo群でも同時刻帯の失敗があり、単独のComfyUI設定原因では説明しにくい。",
+    "対象checkout `/home/jinno/ComfyUI` の読み取り: `origin` は `https://github.com/jinno2/ComfyUI`、`main` は `origin/main` を追跡。worktreeはclean、HEADと `refs/remotes/origin/main` はともに `576b7734ae1312f728f873e8dfa85b18ef0ae34a`。`.git/FETCH_HEAD` は2026-12-18 11:51:58 JST更新で、先頭行は同じSHAの `main` from `https://github.com/jinno2/ComfyUI`。これは後日の正常なfetch状態を示すが、過去の失敗時状態は証明しない。"
+  ],
+  "affected_files": [
+    "/home/jinno/tas_autopilot/tas_autopilot/control_plane/builtins.py",
+    "/home/jinno/tas_autopilot/tas_autopilot/control_plane/daemon_git_sync.py",
+    "/home/jinno/tas_autopilot/tas_autopilot/control_plane/subprocess_executor.py",
+    "/home/jinno/tas_autopilot/tas_autopilot/config_types.py",
+    "/home/jinno/tas_autopilot/tas_autopilot/control_plane/cli_daemon.py",
+    "/home/jinno/.config/tas_autopilot/config.toml",
+    "/home/jinno/ComfyUI/.git/config"
+  ],
+  "error_type": "TAS self-pull の subprocess timeout。timeoutの生成・記録箇所は確認済み。根底の遅延原因はhost/fleet/通信のいずれかを特定できるログがなく未確定で、ComfyUI内の欠陥を示す証拠はない。",
+  "reproduction_steps": [
+    "読み取り専用で `tas-autopilot --json inbox show 25600` を実行し、元のエラーdetail、重複回数、保存されたフィールドを確認する。",
+    "読み取り専用で `git -C /home/jinno/ComfyUI config --get-regexp '^(remote\\.|branch\\.)'`、`git -C /home/jinno/ComfyUI status --short`、`git -C /home/jinno/ComfyUI rev-parse HEAD refs/remotes/origin/main` と `.git/FETCH_HEAD` を確認する。",
+    "既存記録だけを読む: `journalctl --user -u tas-autopilot-daemon.service --since '2026-12-12 09:20:00' --until '2026-12-12 09:50:00' --no-pager -o short-iso`。この記録でComfyUIと他repoの120秒fetch timeoutを確認した。",
+    "TASの `builtins.py` fetch/timeout処理、`daemon_git_sync.py` timeout引渡しとinbox記録、設定ファイルの120秒値を照合する。fetchの再実行はしていないため、当時のtimeoutそのものは再現していない。"
+  ],
+  "proposed_fix_approach": "ComfyUIのコード、remote設定、ログに変更を加えない。TAS側の次段調査でself-pullごとの実時間・終了状態・remote・同時実行数、およびホスト負荷と通信状態をtimeout発生時に対応づけ、原因を判別する。共有負荷が確認された場合はTAS側のscheduler並列度またはtimeout方針を見直す。現状の証拠だけではtimeout延長やComfyUI側修正を正当化できない。"
+}
