@@ -25,8 +25,15 @@
 起動時と成果確定時、遅くとも前回報告から30分以内に可視出力で「結果と検証・残課題」「次の具体操作」「次の結果報告予定」を報告する。予定は結果報告時刻であり、実装受入の完了予測ではない。
 状態は pending / ready / in_progress / waiting / blocked / done / not_needed を区別する。done は受入条件と必要な接続の証拠を要する。exit 0 を実事業受入へ変換しない。
 
+## リファクタリング手順
+
+WP-C0 の対象は [`.concept` ignore 規則](../.gitignore) と [追跡境界テスト](../tests-unit/concept_metadata_tracking_test.py) である。必要な変更は runtime metadata の追跡を外して ignore し、`charter.yml`、`autopilot.yml`、`ontology_budget.yml` の3 seedだけを追跡すること。既存の runtime ファイルや履歴は削除しない。
+
+確認では `git ls-files .concept` が3 seedだけを返し、MILESTONES の runtime 12 path がそれぞれ `git check-ignore -q` に通ることを確かめる。その後 `python -m pytest tests-unit/concept_metadata_tracking_test.py -q` と `make test` がともに exit 0 で完走することを同一候補 SHA に結び付ける。条件や手順の正本は [WP-C0](MILESTONES.md#work-wp-c0)、受入の判定方法は [`EVAL.md`](../EVAL.md) を参照する。
+
 ## 境界
 
 - 実データ・実モデル応答・認証情報はGitに入れない。
 - リポ固有の目的・制御・手順・例外は本リポが所有し、共通契約はContracts、共通配置・形式はtas-repository-standardを参照する。
 - 本書は既存TAS driver内の作業手順であり、Dotの起動・常駐・通知登録を意味しない。
+- コード・文書の変更は登録済みTAS routeで非draft PRにし、既存TAS merge scopeへ渡す。taskが即時mergeを明示しない限り、workerはmergeしない。
