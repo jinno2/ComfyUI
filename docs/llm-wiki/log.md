@@ -374,3 +374,8 @@ base→head で変更しているため CI 期待判定も真）。登録は rep
 
 - 担当者の視点別レビュー。ローカル利用者「入口にリンクしかなく、次に何が終われば永続化へ進めるか分からない」。ORDERに現行の作業順と出口を記した。
 - 回帰テスト保守者「通常のCIが通れば全件試験を満たすと読める」。EVALで、Woodpeckerのイベントごとに実行する範囲と必要な証拠を明記した。
+
+## 2026-12-31 — 計画IDから実行入口までの接続
+
+- `docs/GOAL_LONG_TERM.md` に安定 Plan ID、事業参照なし、再評価条件を明記し、ORDERからMILESTONES、GOAL、DOTまで同じ計画をたどれるようにした。REPO_METADATAの長期・短期sourceはそれぞれGOAL_LONG_TERM.mdとORDER.mdを参照し、Git blobを記録する。
+- 対象HEAD `52a503016b0241a7a60ee69ef4143ff407d43f3b` で `.concept` は14件追跡。WP-C0のruntime 11件は通常の `git check-ignore` では除外扱いにならず、`--no-index` では12/12が除外されるため、追跡境界の復元作業は引き続き実行可能。

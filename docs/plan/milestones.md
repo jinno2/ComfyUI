@@ -1,6 +1,6 @@
 # ComfyUI fork — 現行実行波
 
-目的・状態の正本は [`.concept/charter.yml`](../../.concept/charter.yml)。[長期方針](long-term-direction.md) に停止時評価、[実行用マイルストーン](../MILESTONES.md) に現行状態と次の一枠を置く。本書は現行 WP の手順と依存を示す。
+目的・状態の正本は [`.concept/charter.yml`](../../.concept/charter.yml)。長期計画は [docs/GOAL_LONG_TERM.md](../GOAL_LONG_TERM.md)、2026-12-03の停止時評価は [記録](long-term-direction.md)。[実行用マイルストーン](../MILESTONES.md) に現行状態を置き、本書はWorkの手順と依存を示す。
 
 <!-- BEGIN: GENERATED -->
 

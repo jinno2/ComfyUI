@@ -6,9 +6,16 @@
 - 短期計画と Plan ID: [`ORDER.md`](../ORDER.md)
 - Work の状態と証拠: [`MILESTONES.md`](MILESTONES.md)
 - 受入の判定手順: [`EVAL.md`](../EVAL.md)
-- 停止時評価と再開条件: [長期方針](plan/long-term-direction.md)
+- 2026-12-03の停止時評価と再開条件: [記録](plan/long-term-direction.md)
 - 現行実行波の約30分手順: [実行波](plan/milestones.md)
 - ワーカー指示: [`DOT.md`](DOT.md)
+
+## 計画IDと再評価条件
+
+- Plan ID: `COMFYUI-FORK-STABILITY`（[短期計画](../ORDER.md)と同一）
+- 許可済み事業参照: none（今回のTask Packetに指定なし。目的は [.concept/charter.yml](../.concept/charter.yml#product_goal) が所有する）
+- 対象範囲: fork 固有基盤、アセット永続化、概念追跡、fork 状態の可視化。
+- 再評価条件: repoの目的・制約変更、Acceptance結果による依存変更、対象範囲の証拠が計画前提を崩した時、または許可済み事業参照が追加された時。HEADや経過日数だけでは再評価しない。
 
 ## 目的と成功指標
 
@@ -27,7 +34,7 @@
 |---|---|---|---|---|
 | [MS-001](MILESTONES.md#ms-001-fork-infrastructure-stability) fork 固有基盤の安定 | P0 | MS-003 の追跡境界復元（WP-C0） | Makefile 標準ターゲットと `.woodpecker.yml` は存在。現行候補の全件合格と PR / main push 両方の CI 結果は未確認。 | in_progress |
 | [MS-002](MILESTONES.md#ms-002-asset-persistence-layer-integrity) アセット永続化の整合 | P1 | WP-A1 → WP-A2 | [WP-A1 実行証跡](plan/evidence/wp-a1-alembic-chain.md)は隔離 DB で `upgrade head` exit 0、`heads` / `current` が単一 `0008_missing_content_age`。README 判定と同一候補の全件合格は未確認。 | in_progress |
-| [MS-003](MILESTONES.md#ms-003-concept-synchronization) 概念同期と追跡境界 | P2 | 境界復元は WP-C0、charter 更新は WP-A2 の後（WP-C2） | 基点では追跡14ファイル、runtime 12件の `check-ignore` は1/12、専用テストは 4 passed / 11 failed。現行の追跡境界は不合格。 | in_progress |
+| [MS-003](MILESTONES.md#ms-003-concept-synchronization) 概念同期と追跡境界 | P2 | 境界復元は WP-C0、charter 更新は WP-A2 の後（WP-C2） | 対象 `52a5030` で `.concept` は14件追跡（seed 3件とruntime 11件）。runtime 11件の通常 `check-ignore` は失敗し、`--no-index` では12/12が除外。2026-12-03の専用テストは 4 passed / 11 failed。現行候補のテストは未実行。 | in_progress |
 | [MS-004](MILESTONES.md#ms-004-フォーク状態の可視化) fork 状態の可視化 | P1 | 新鮮な upstream baseline | 固定 pin との実測は 0 / 65。上流の現在値は `unknown`。 | in_progress |
 | [MS-005](MILESTONES.md#ms-005-documentation-and-implementation-alignment) 文書と実装の整合 | P2 | なし | 具体的な未修正候補は未特定。 | planned |
 
