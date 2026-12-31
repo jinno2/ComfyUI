@@ -1,5 +1,7 @@
 # ComfyUI fork — 長期方針
 
+本書は2026-12-03の停止時評価記録。現行の長期計画は [`docs/GOAL_LONG_TERM.md`](../GOAL_LONG_TERM.md)。
+
 2026-12-03 の評価基点はローカル `origin/main` の `fc3a8a399f299d28f1d8046a003c32e93a8e4d23`。目的・失敗数や CI の期待値・非目標・マイルストーンの正本は [charter](../../.concept/charter.yml)。作業入口は [ORDER.md](../../ORDER.md)、評価手順は [EVAL.md](../../EVAL.md)、現行状態と次作業は [実行用マイルストーン](../MILESTONES.md) を参照する。
 
 ## 目的と到達点

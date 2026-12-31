@@ -3,7 +3,7 @@
 Plan-Status: in_progress
 
 - 正本: [`.concept/charter.yml`](../.concept/charter.yml)（目的・非目標・指標・マイルストーン）
-- 長期方針と現在地: [long-term-direction.md](plan/long-term-direction.md)
+- 長期計画: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)
 - 実行波と WP: [milestones.md](plan/milestones.md)
 - 評価手順: [EVAL.md](../EVAL.md)
 
@@ -13,7 +13,7 @@ Plan-Status: in_progress
 
 | Plan ID | Plan node | Work IDs |
 |---|---|---|
-| COMFYUI-FORK-STABILITY | [ORDER](../ORDER.md): stable ComfyUI fork for image generation research | WP-C0, WP-A2, WP-C2 |
+| COMFYUI-FORK-STABILITY | [Long-term outcome](GOAL_LONG_TERM.md) → [ORDER](../ORDER.md): stable ComfyUI fork for image generation research | WP-C0, WP-A2, WP-C2 |
 
 Canonical plan: [ORDER](../ORDER.md). The Task Packet supplied no authorized business reference, so this plan follows the repository purpose.
 
@@ -36,14 +36,14 @@ Acceptance: charterと本書が同一候補SHAの観測・テスト結果を記�
 
 ## Evidence and dependencies
 
-- WP-C0: 対象 `ba0e925621863502d19ebf960bb7f927da534325` で追跡14ファイル、runtime 11ファイルが追跡対象、通常の `git check-ignore` は12件中1件成功。2026-12-03の同一境界候補では専用テストが4 passed / 11 failed（exit 1）。現状は不合格で、再実行後の結果は未取得。
+- WP-C0: 対象 `52a503016b0241a7a60ee69ef4143ff407d43f3b` で `.concept` は14件追跡（seed 3件とruntime 11件）。runtime 11件の通常 `git check-ignore` は失敗し、`--no-index` では12/12が除外。2026-12-03の専用テストは旧候補で4 passed / 11 failed（exit 1）。現行候補のテストは未実行。
 - WP-C0着手条件: TASのready gateを通った後に通常開発をdispatchする。`.gitignore` の既存規則を使い、runtimeのローカル内容と履歴は保持する。
 - WP-A2着手条件: WP-C0完了後。隔離DBを使い、本番DBへ接続しない。
 - WP-C2着手条件: WP-A2完了後。WP-C0/WP-A2と同一候補・条件の有効な証拠は再利用し、候補が変わった場合だけ再計測する。
 
 ## 停止時評価と直近の一枠
 
-[長期方針の停止時評価](plan/long-term-direction.md#停止時評価)に、停止理由の観測、未解決の依存と再開条件を記録した。
+[2026-12-03 の停止時記録](plan/long-term-direction.md#停止時評価)に停止理由の観測、未解決の依存と再開条件を記録した。現行の長期方針は [docs/GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)。
 
 直近Workの状態と受入条件は上の WP-C0 カードが正本。作業手順と後続依存は[現行実行波](plan/milestones.md)を参照する。
 

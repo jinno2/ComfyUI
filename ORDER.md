@@ -8,13 +8,13 @@ Plan ID: `COMFYUI-FORK-STABILITY`
 
 - [目的と成功条件の正本](.concept/charter.yml#product_goal)
 - [全体計画（長期）](docs/GOAL_LONG_TERM.md)
-- [現在地と長期方針](docs/plan/long-term-direction.md)
+- [2026-12-03 の停止時記録](docs/plan/long-term-direction.md)
 - [実行用マイルストーン](docs/MILESTONES.md)
 - [評価](EVAL.md)
 
 ## 現在の優先順
 
-[停止時評価](docs/plan/long-term-direction.md#停止時評価)と対象commit `ba0e925621863502d19ebf960bb7f927da534325` の追跡状態で `.concept` の境界回帰を確認した。次は [WP-C0](docs/MILESTONES.md#work-wp-c0) の追跡境界復元から着手する。
+[2026-12-03 の停止時記録](docs/plan/long-term-direction.md#停止時評価)と対象commit `ba0e925621863502d19ebf960bb7f927da534325` の追跡状態で `.concept` の境界回帰を確認した。現在の長期方針は [docs/GOAL_LONG_TERM.md](docs/GOAL_LONG_TERM.md)。次は [WP-C0](docs/MILESTONES.md#work-wp-c0) の追跡境界復元から着手する。
 
 1. WP-C0でseed 3件の追跡、runtime 12件の除外、専用テスト15件を確認し、同じ候補の `make test` を完走させる。
 2. WP-C0の受入後、WP-A2で隔離SQLiteのmigrationとREADMEを照合する。続くWP-C2は実測で概念同期を受け入れる。作業条件は [実行手順](docs/plan/milestones.md) を参照する。

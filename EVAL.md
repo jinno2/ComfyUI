@@ -1,8 +1,8 @@
 # ComfyUI の評価
 
-[計画](ORDER.md)
+[短期計画](ORDER.md)、[長期計画](docs/GOAL_LONG_TERM.md)
 
-作業の開始・再開時に、[目的と成功指標](.concept/charter.yml)、[長期計画](docs/plan/long-term-direction.md)、対象の [Acceptance](docs/MILESTONES.md) を確認する。成果受入と段階移行の前に、検証対象の SHA（未コミットなら差分も）、実行条件、観測時刻、コマンド・終了コードまたは照合した原本と結果を残す。CI はイベント、対象 SHA、チェックの識別子・発行元・結果を確認する。同じ対象と条件の証拠は再利用できる。
+作業の開始・再開時に、[目的と成功指標](.concept/charter.yml)、[長期計画](docs/GOAL_LONG_TERM.md)、対象の [Acceptance](docs/MILESTONES.md) を確認する。成果受入と段階移行の前に、検証対象の SHA（未コミットなら差分も）、実行条件、観測時刻、コマンド・終了コードまたは照合した原本と結果を残す。CI はイベント、対象 SHA、チェックの識別子・発行元・結果を確認する。同じ対象と条件の証拠は再利用できる。
 
 | 成果 | 手順と期待値の出典 | 合否を判定する証拠 |
 |---|---|---|
